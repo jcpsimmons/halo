@@ -1,0 +1,49 @@
+# Stage-2B Halo Offline GRPO on merged Stage-1 SFT Inkling-2-Mini (loss_type=grpo eliminates truncation)
+model_name_or_path: checkpoints/sft_v2_merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+  - drjoshcsimmons/inkling2-appsec-halo
+data_files: appsec_offline_grpo_v2.jsonl
+test_size: 0.02
+drop_degenerate_groups: true
+
+advantage_method: z_norm
+best_completion_emphasis: 3.0
+loss_type: grpo
+kl_beta: 0.02
+initial_min_log_prob: -0.5
+min_log_prob: -3.0
+use_chunked_grpo_logprobs: true
+
+max_prompt_length: 1280
+max_completion_length: 3072
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 8
+num_train_epochs: 3.0
+max_grad_norm: 1.0
+
+output_dir: checkpoints/inkling2-mini-appsec-grpo-v2
+save_strategy: epoch
+save_total_limit: 3
+eval_strategy: "no"
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false

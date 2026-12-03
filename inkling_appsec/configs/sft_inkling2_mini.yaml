@@ -1,0 +1,36 @@
+# Stage-1 LoRA SFT on Inkling-2-Mini (cures <think> completion-span masking via train_on_completions_only: false)
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+  - drjoshcsimmons/inkling2-appsec-halo
+data_files: appsec_sft_train.jsonl
+conversation_field: messages
+train_on_completions_only: false
+test_size: 0.05
+
+packing: true
+max_length: 4096
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 1.5e-04
+lr_scheduler_type: cosine
+warmup_steps: 4
+num_train_epochs: 4.0
+
+output_dir: checkpoints/inkling2-mini-appsec-sft-v2
+save_strategy: epoch
+save_total_limit: 1
+logging_steps: 1
+report_to: none

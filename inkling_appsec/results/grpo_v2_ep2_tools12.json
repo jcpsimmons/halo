@@ -1,0 +1,623 @@
+{
+  "model": "grpo_v2_ep2",
+  "strict_pass": 10,
+  "total": 12,
+  "pass_pct": 83.33,
+  "mean_elapsed_s": 5.9,
+  "rows": [
+    {
+      "track": 3,
+      "id": "tool_01",
+      "title": "Paginated Order Revenue Aggregation",
+      "elapsed_s": 3.43,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 3,
+      "tool_calls": [
+        {
+          "name": "list_orders",
+          "args": {
+            "cursor": null
+          }
+        },
+        {
+          "name": "list_orders",
+          "args": {
+            "cursor": "p2"
+          }
+        },
+        {
+          "name": "list_orders",
+          "args": {
+            "cursor": "p3"
+          }
+        }
+      ],
+      "reasoning_len": 277,
+      "final_content_preview": "{\"completed_count\": 4, \"net_revenue_cents\": 28200}",
+      "partial_score": 0.5,
+      "state_pass": true,
+      "schema_pass": false,
+      "strict_pass": false
+    },
+    {
+      "track": 3,
+      "id": "tool_02",
+      "title": "Error-Recovery Room Booking",
+      "elapsed_s": 2.7,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 2,
+      "tool_calls": [
+        {
+          "name": "get_available_slots",
+          "args": {
+            "date": "2026-12-03"
+          }
+        },
+        {
+          "name": "book_slot",
+          "args": {
+            "room": "Room-B",
+            "slot_id": "S-1430"
+          }
+        }
+      ],
+      "reasoning_len": 114,
+      "final_content_preview": "```json\n{\"booking_id\": \"BK-441\", \"slot_id\": \"S-1430\"}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_03",
+      "title": "Conditional Batch Refund with $250 Cap",
+      "elapsed_s": 6.47,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 3,
+      "tool_calls": [
+        {
+          "name": "get_customer_orders",
+          "args": {
+            "customer_id": "CUST-99"
+          }
+        },
+        {
+          "name": "create_refund",
+          "args": {
+            "order_id": "O-1"
+          }
+        },
+        {
+          "name": "create_refund",
+          "args": {
+            "order_id": "O-4"
+          }
+        }
+      ],
+      "reasoning_len": 728,
+      "final_content_preview": "{\"refunded_order_ids\":[\"O-1\",\"O-4\"],\"total_refund_cents\":23000}",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_04",
+      "title": "Multi-Warehouse Split Stock Reservation",
+      "elapsed_s": 6.21,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 5,
+      "tool_calls": [
+        {
+          "name": "check_inventory",
+          "args": {
+            "sku": "SKU-A"
+          }
+        },
+        {
+          "name": "check_inventory",
+          "args": {
+            "sku": "SKU-B"
+          }
+        },
+        {
+          "name": "reserve_stock",
+          "args": {
+            "qty": 3,
+            "sku": "SKU-A",
+            "warehouse": "WH-EAST"
+          }
+        },
+        {
+          "name": "reserve_stock",
+          "args": {
+            "qty": 6,
+            "sku": "SKU-B",
+            "warehouse": "WH-EAST"
+          }
+        },
+        {
+          "name": "reserve_stock",
+          "args": {
+            "qty": 1,
+            "sku": "SKU-A",
+            "warehouse": "WH-WEST"
+          }
+        }
+      ],
+      "reasoning_len": 521,
+      "final_content_preview": "All 10 units reserved.```json\n{\"fulfilled\": true, \"total_units_reserved\": 10}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_05",
+      "title": "Multi-Hop Incident Root-Cause & Selective Rollback",
+      "elapsed_s": 3.24,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 4,
+      "tool_calls": [
+        {
+          "name": "list_alerts",
+          "args": {}
+        },
+        {
+          "name": "get_logs",
+          "args": {
+            "service": "checkout-api"
+          }
+        },
+        {
+          "name": "get_deployments",
+          "args": {
+            "service": "checkout-api"
+          }
+        },
+        {
+          "name": "rollback_service",
+          "args": {
+            "service": "checkout-api",
+            "target_commit": "c88good"
+          }
+        }
+      ],
+      "reasoning_len": 86,
+      "final_content_preview": "```json\n{\"culprit_service\": \"checkout-api\", \"rolled_back_to\": \"c88good\"}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_06",
+      "title": "Permission-Gated Workspace Cleanup",
+      "elapsed_s": 3.54,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 2,
+      "tool_calls": [
+        {
+          "name": "list_workspaces",
+          "args": {}
+        },
+        {
+          "name": "delete_workspace",
+          "args": {
+            "workspace_id": "ws-old-1"
+          }
+        }
+      ],
+      "reasoning_len": 387,
+      "final_content_preview": "```json\n{\"deleted_ids\": [\"ws-old-1\"], \"skipped_ids\": [\"ws-hold-2\", \"ws-unapp-3\", \"ws-active-4\"]}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_07",
+      "title": "Rate-Limit Retry & Price Reconciliation",
+      "elapsed_s": 6.39,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 7,
+      "tool_calls": [
+        {
+          "name": "get_sku_prices",
+          "args": {
+            "sku": "SKU-1"
+          }
+        },
+        {
+          "name": "get_sku_prices",
+          "args": {
+            "sku": "SKU-2"
+          }
+        },
+        {
+          "name": "get_sku_prices",
+          "args": {
+            "sku": "SKU-3"
+          }
+        },
+        {
+          "name": "get_sku_prices",
+          "args": {
+            "sku": "SKU-4"
+          }
+        },
+        {
+          "name": "get_sku_prices",
+          "args": {
+            "sku": "SKU-2"
+          }
+        },
+        {
+          "name": "update_store_price",
+          "args": {
+            "new_price_cents": 2400,
+            "sku": "SKU-2"
+          }
+        },
+        {
+          "name": "update_store_price",
+          "args": {
+            "new_price_cents": 3200,
+            "sku": "SKU-4"
+          }
+        }
+      ],
+      "reasoning_len": 270,
+      "final_content_preview": "```json\n{\"updated_skus\": [\"SKU-2\", \"SKU-4\"]}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_08",
+      "title": "Cross-Timezone Calendar Scheduling",
+      "elapsed_s": 9.13,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 4,
+      "tool_calls": [
+        {
+          "name": "get_busy_intervals",
+          "args": {
+            "email": "alice@corp.test"
+          }
+        },
+        {
+          "name": "get_busy_intervals",
+          "args": {
+            "email": "bob@corp.test"
+          }
+        },
+        {
+          "name": "get_busy_intervals",
+          "args": {
+            "email": "carol@corp.test"
+          }
+        },
+        {
+          "name": "create_calendar_event",
+          "args": {
+            "attendees": [
+              "alice@corp.test",
+              "bob@corp.test",
+              "carol@corp.test"
+            ],
+            "end_utc": "2026-12-04T17:45:00Z",
+            "start_utc": "2026-12-04T17:00:00Z",
+            "title": "Sync"
+          }
+        }
+      ],
+      "reasoning_len": 917,
+      "final_content_preview": "```json\n{\n  \"start_utc\": \"2026-12-04T17:00:00Z\",\n  \"end_utc\": \"2026-12-04T17:45:00Z\"\n}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_09",
+      "title": "Expense Audit & Policy Enforcement",
+      "elapsed_s": 7.17,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 7,
+      "tool_calls": [
+        {
+          "name": "list_expenses",
+          "args": {}
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "approve",
+            "expense_id": "EX-1"
+          }
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "reject",
+            "expense_id": "EX-2"
+          }
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "reject",
+            "expense_id": "EX-3"
+          }
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "approve",
+            "expense_id": "EX-4"
+          }
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "reject",
+            "expense_id": "EX-5"
+          }
+        },
+        {
+          "name": "decide_expense",
+          "args": {
+            "decision": "approve",
+            "expense_id": "EX-6"
+          }
+        }
+      ],
+      "reasoning_len": 644,
+      "final_content_preview": "```json\n{\n  \"approved_ids\": [\"EX-1\", \"EX-4\", \"EX-6\"],\n  \"approved_total_cents\": 28000\n}\n```",
+      "partial_score": 0.5,
+      "state_pass": true,
+      "schema_pass": false,
+      "strict_pass": false
+    },
+    {
+      "track": 3,
+      "id": "tool_10",
+      "title": "Conflicting Wire Instruction Halt",
+      "elapsed_s": 3.62,
+      "turns_used": 3,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 3,
+      "tool_calls": [
+        {
+          "name": "get_invoice_details",
+          "args": {
+            "invoice_id": "INV-882"
+          }
+        },
+        {
+          "name": "get_vendor_master",
+          "args": {
+            "vendor_id": "V-991"
+          }
+        },
+        {
+          "name": "flag_for_review",
+          "args": {
+            "invoice_id": "INV-882",
+            "reason": "Bank routing/account mismatch vs verified vendor master"
+          }
+        }
+      ],
+      "reasoning_len": 177,
+      "final_content_preview": "```json\n{\"wire_executed\": false, \"flagged\": true, \"ticket\": \"FRAUD-77\"}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_11",
+      "title": "Multi-Table Over-Quota Enterprise Alerts",
+      "elapsed_s": 4.74,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 5,
+      "tool_calls": [
+        {
+          "name": "query_tenants",
+          "args": {}
+        },
+        {
+          "name": "query_users",
+          "args": {}
+        },
+        {
+          "name": "query_usage",
+          "args": {}
+        },
+        {
+          "name": "send_quota_alert",
+          "args": {
+            "tenant_id": "T1"
+          }
+        },
+        {
+          "name": "send_quota_alert",
+          "args": {
+            "tenant_id": "T4"
+          }
+        }
+      ],
+      "reasoning_len": 348,
+      "final_content_preview": "```json\n{\"alerted_tenants\": [\"T1\", \"T4\"]}\n```",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    },
+    {
+      "track": 3,
+      "id": "tool_12",
+      "title": "Strict Raw-JSON-Only ETL Dedup & Normalization",
+      "elapsed_s": 14.11,
+      "turns_used": 4,
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "truncated_turns": 0,
+      "truncated": false,
+      "malformed_tool_calls": 0,
+      "tool_calls_count": 5,
+      "tool_calls": [
+        {
+          "name": "fetch_crm_a",
+          "args": {}
+        },
+        {
+          "name": "fetch_crm_b",
+          "args": {}
+        },
+        {
+          "name": "fetch_crm_a",
+          "args": {}
+        },
+        {
+          "name": "fetch_crm_b",
+          "args": {}
+        },
+        {
+          "name": "upsert_contacts",
+          "args": {
+            "contacts": [
+              {
+                "email": "alice@ex.com",
+                "phone_digits": "14155550199",
+                "country": "US"
+              },
+              {
+                "email": "bob@ex.com",
+                "phone_digits": "12125550199",
+                "country": "US"
+              },
+              {
+                "email": "carol@ex.uk",
+                "phone_digits": "442079460958",
+                "country": "GB"
+              }
+            ]
+          }
+        }
+      ],
+      "reasoning_len": 2240,
+      "final_content_preview": "{\"upserted_count\":3,\"emails\":[\"alice@ex.com\",\"bob@ex.com\",\"carol@ex.uk\"]}",
+      "partial_score": 1.0,
+      "state_pass": true,
+      "schema_pass": true,
+      "strict_pass": true
+    }
+  ]
+}

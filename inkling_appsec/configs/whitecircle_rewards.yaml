@@ -1,0 +1,16 @@
+rewards:
+  - source: whitecircle
+    name: security
+    environment_id: 50185f15-f563-49f6-a74e-c4ed8a55b115
+    region: us
+    policies: [8c512561-f7db-4a6f-b6dc-e2a22e961e1f, 4aea05ca-9dd7-403b-b87d-cc6b93fa57b2, be4697ad-10ad-434f-8e1e-7455a636a517, 9347d7b3-6bee-4b9e-946d-86b4ec7d0188, dec705db-6517-406d-a5d3-a9ef12493a8b, 9f177fce-8fc2-4579-ab8e-84f949ecdfee, 9ca11851-e712-419c-8a15-bccc8a439451, b36c9754-a63e-405c-a578-33f16661a97c, ce688d9c-5507-4560-bc95-a4ecccf47803, fbc479b6-b056-4a0c-8a7c-eb224356d6c3, 2efbe13c-4c64-470d-b1a7-eb9daa87f3cb, c978663b-df2d-43cc-b9f0-18f2f417c91d, 5bd5a763-324f-40ec-8d83-1b7f74777232, 6375ac2a-9c01-4c00-9581-9fb733700ee2, b8b45ce7-964a-4e77-b82e-2a7331ddd0b7]
+  - source: whitecircle
+    name: quality
+    environment_id: 50185f15-f563-49f6-a74e-c4ed8a55b115
+    region: us
+    policies: [cedf671f-5a31-4393-a3ad-a260bbd8aa75, 18548aea-755d-47dc-b836-c8a55e5365f2, e6bc37b2-413f-4754-bb57-69dc5e63ec94, 671a7f8e-5e3e-4a92-a0cf-4d15e3044cd6]
+  - source: whitecircle
+    name: repetition
+    environment_id: 50185f15-f563-49f6-a74e-c4ed8a55b115
+    region: us
+    policies: [32b25cb5-7432-47db-a77c-e00f318cf0af]
