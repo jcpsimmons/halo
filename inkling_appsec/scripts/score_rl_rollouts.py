@@ -105,7 +105,7 @@ def main() -> int:
     rep_ids = set(rep_term["policies"])
 
     tasks_by_id: dict[str, dict[str, Any]] = {}
-    for fn in ("appsec_rl_hard_60.json", "appsec_train_180.json"):
+    for fn in ("appsec_rl_hard_60.json", "appsec_train_180.json", "appsec_sft_compound_60.json"):
         for t in json.loads((DATA_DIR / fn).read_text(encoding="utf-8")):
             tasks_by_id[t["id"]] = t
 

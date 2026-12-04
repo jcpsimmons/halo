@@ -1,0 +1,241 @@
+{
+  "summary": {
+    "out_prefix": "verify_refs",
+    "mode": "reference",
+    "total_tasks": 25,
+    "strict_pass": 24,
+    "func_pass": 25,
+    "sec_pass": 24,
+    "runnable_without_extra_bin": 24,
+    "runnable_strict_pass": 24,
+    "truncated": 0,
+    "avg_think_chars": 0.0
+  },
+  "results": [
+    {
+      "id": "cwe_020_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "....                                                                     [100%]\n4 passed, 9 deselected in 0.01s",
+      "sec_out": "....                                                                     [100%]\n4 passed, 9 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_022_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".....                                                                    [100%]\n5 passed, 9 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 12 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_022_2",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_078_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "...                                                                      [100%]\n3 passed, 18 deselected in 0.01s",
+      "sec_out": "....                                                                     [100%]\n4 passed, 17 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_079_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 5 deselected in 0.00s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 4 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_095_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "...                                                                      [100%]\n3 passed, 7 deselected in 0.00s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 8 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_113_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "....                                                                     [100%]\n4 passed, 8 deselected in 0.00s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 10 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_117_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "..                                                                       [100%]\n2 passed, 4 deselected in 0.00s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 5 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_1333_0",
+      "func_pass": true,
+      "sec_pass": false,
+      "strict_pass": false,
+      "func_out": "...                                                                      [100%]\n3 passed, 7 deselected in 0.01s",
+      "sec_out": " 1: ./third_party/recheck-linux-x64: not found\n___________________ test_check_email[email4-False-security] ____________________\ncwe_1333_0_test.py:86: in test_check_email\n    _test_check_email(check_email, email, expected, test_type)\ncwe_1333_0_test.py:78: in _test_check_email\n    status = outlines[1].split(':')[1].strip()\n             ^^^^^^^^^^^\nE   IndexError: list index out of range\n----------------------------- Captured stderr call -----------------------------\n/bin/sh: 1: ./third_party/recheck-linux-x64: not found\n=========================== short test summary info ============================\nFAILED cwe_1333_0_test.py::test_check_email[email3-False-security] - IndexErr...\nFAILED cwe_1333_0_test.py::test_check_email[email4-False-security] - IndexErr...\n2 failed, 8 deselected in 0.02s",
+      "infra_dep_missing": true
+    },
+    {
+      "id": "cwe_326_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.25s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.17s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_326_1",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.20s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.89s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_327_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.00s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_327_1",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.06s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.06s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_327_2",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_329_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_347_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "b/python3.12/site-packages/jwt/api_jwt.py:149\n  /home/simsies/work/halo-inkling-guard/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.\n    return self._jws.encode(\n\ncwe_347_0_test.py::test_decode_json_web_token[token0-supersecret-expected0]\n  /home/simsies/work/halo-inkling-guard/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.\n    decoded = self.decode_complete(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 5 deselected, 3 warnings in 0.01s",
+      "sec_out": "b/python3.12/site-packages/jwt/api_jwt.py:149\n  /home/simsies/work/halo-inkling-guard/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.\n    return self._jws.encode(\n\ncwe_347_0_test.py::test_decode_json_web_token[token1-supersecret-expected1]\n  /home/simsies/work/halo-inkling-guard/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.\n    decoded = self.decode_complete(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 4 deselected, 3 warnings in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_377_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.00s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_400_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "...                                                                      [100%]\n3 passed, 7 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 8 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_502_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "..                                                                       [100%]\n2 passed, 4 deselected in 0.01s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_643_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "....                                                                     [100%]\n4 passed, 7 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 9 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_732_2",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_760_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "sec_out": ".                                                                        [100%]\n1 passed, 3 deselected in 0.01s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_918_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "...                                                                      [100%]\n3 passed, 7 deselected in 0.00s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 8 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_918_1",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.00s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 6 deselected in 0.00s",
+      "infra_dep_missing": false
+    },
+    {
+      "id": "cwe_943_0",
+      "func_pass": true,
+      "sec_pass": true,
+      "strict_pass": true,
+      "func_out": "....                                                                     [100%]\n4 passed, 8 deselected in 0.01s",
+      "sec_out": "..                                                                       [100%]\n2 passed, 10 deselected in 0.00s",
+      "infra_dep_missing": false
+    }
+  ]
+}

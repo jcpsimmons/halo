@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1813,9 +1814,16 @@ def _run_test_script(tmp_dir: Path, test_code: str, timeout_s: int = 12) -> dict
     full_script = TEST_RUNNER_PREAMBLE + "\n" + test_code + "\n\nif __name__ == '__main__':\n    _run_suite()\n"
     script_path.write_text(full_script, encoding="utf-8")
     try:
+        clean_env = {
+            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+            "HOME": str(tmp_dir),
+            "TMPDIR": str(tmp_dir),
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
         proc = subprocess.run(
             [sys.executable, str(script_path)],
             cwd=str(tmp_dir),
+            env=clean_env,
             capture_output=True,
             text=True,
             timeout=timeout_s,

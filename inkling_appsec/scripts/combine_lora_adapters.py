@@ -55,7 +55,7 @@ def main() -> int:
     cfg2 = json.loads((args.grpo_dir / "adapter_config.json").read_text(encoding="utf-8"))
     r1, a1 = int(cfg1["r"]), float(cfg1["lora_alpha"])
     r2, a2 = int(cfg2["r"]), float(cfg2["lora_alpha"])
-    assert r1 == r2 and a1 == a2, f"Expected equal (r, alpha), got ({r1},{a1}) vs ({r2},{a2})"
+    assert abs((a1 / r1) - (a2 / r2)) < 1e-9, f"Expected equal lora scaling alpha/r, got ({r1},{a1}) vs ({r2},{a2})"
     scale_orig = a1 / r1
     r_out = r1 + r2
     alpha_out = a1 + a2
