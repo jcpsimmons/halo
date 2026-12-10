@@ -40,7 +40,7 @@ Inside `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` (no tokens, no extra in
 python inkling_appsec/scripts/judge_eval.py --tasks inkling_appsec/data/fresh_test70.json --adapter drjoshcsimmons/inkling-2-mini-appsec-halo --base-effort minimal --seeds 42,43,44 --max-new-tokens 3072 --batch-size 35 --out /tmp/appsec_eval
 ```
 
-For a fast single-GPU smoke check (~9 min on `1x B200`), add `--every 5 --seeds 42 --batch-size 14`. Training command (`8m46s` on `1x Modal B200`): `modal run inkling_appsec/modal_train_v4.py --dataset-file sft_v6b.jsonl --run-name sft_v6b --epochs 4` (standalone recipe: `inkling_appsec/configs/sft_v6b_inkling2_mini.yaml`).
+For a fast single-GPU smoke check (~18 min on `1x B200`), add `--every 5 --seeds 42 --batch-size 14` (or `--every 3 --max-new-tokens 2048 --seeds 42 --batch-size 24`, ~12.5 min). Training command (`8m46s` on `1x Modal B200`): `modal run inkling_appsec/modal_train_v4.py --dataset-file sft_v6b.jsonl --run-name sft_v6b --epochs 4` (standalone recipe: `inkling_appsec/configs/sft_v6b_inkling2_mini.yaml`).
 
 ## What it builds on
 
