@@ -2,67 +2,88 @@ schema: 1
 
 track: "ft-inkling"
 partner_tracks:
-  - "white-circle"
   - "modal"
-  - "lovable"
+  - "white-circle"
 
-title: "Curing Thinking-Loop Paralysis in Inkling-2-Mini on Compound AppSec Patching via Halo SFT + White Circle Offline GRPO"
+title: "Curing Reasoning-Loop Paralysis in Inkling-2-Mini on Multi-Flaw Python AppSec Repair via Hindsight-Distilled Halo SFT"
 
 description: >
-  Unmodified thinkingmachines/Inkling-2-Mini scores 0/36 (0.0%) natively on multi-vulnerability Python AppSec patching
-  because all 36/36 completions exhaust the 3,072-token limit inside <think> loops (mean 10,462 thinking chars).
-  We identified a Halo completion-masking bug specific to Inkling-2-Mini (two <|message_model|> tokens per reasoning
-  turn caused bound_by_next_start=True to mask out 100% of reasoning tokens), fixed SFT training with
-  train_on_completions_only: false, and trained a two-stage Halo SFT -> Offline GRPO pipeline anchored by White Circle
-  Policy API (20 security/quality/repetition policies), deterministic exploit sandboxes, and concise-budget shaping.
-  Our champion rank-32 composed LoRA (grpo_v2_ep2) eliminates truncation completely (36/36 -> 0/36), cuts reasoning
-  length 22.4x (10,462 -> 466 chars), lifts native AppSec strict pass from 0/36 (0.0%) to 13/36 (36.1%; 37.0% +/- 4.2%
-  over 3 seeds), raises Mean Partial Score from 0.000 to 0.602 (0.614 +/- 0.012 over 3 seeds), achieves 36/36 (100%)
-  White Circle Security Clean, and transfers zero-shot to Clinical Safety & Triage @ 2048 tokens (25.0% -> 58.3%,
-  partial 0.472 -> 0.918, 0/12 truncated).
+  Unmodified thinkingmachines/Inkling-2-Mini scores 0/70 (0.0%) natively on locked, hand-authored multi-flaw
+  Python AppSec repair tasks (fresh_test70) inside a 3,072-token budget because 210/210 runs (3 seeds) exhaust
+  the cap inside <|content_thinking|> loops (mean 10,562 thinking chars). Built-in chat-template controls do not
+  close the gap: reasoning_effort="none" still loops (3.3% pass, 87/90 length stops on fresh_dev30), and the
+  strongest built-in setting (reasoning_effort="minimal", 0.1) reaches 45.24% (31.67/70) at <=3,072 tokens and
+  20.48% (14.33/70) at <=2,048 tokens in full bf16 with 42.4% truncation. Using White Circle Halo
+  (blackwell-1.3.0 on 1x Modal B200), we fixed an Inkling-2-Mini completion-span masking bug (coalescing the two
+  <|message_model|> segments per reasoning turn) and trained a rank-32 attention LoRA (sft_v6b, 8m46s, 283 rows:
+  221 sandbox-verified AppSec repairs paired with concise first-person hindsight audit notes + 62 native-base
+  retention rows, 0 exact overlap / max 0.213 6-gram Jaccard vs fresh_test70). Evaluated unmerged in full bf16
+  at native default effort (0.9) with no prompt hacks or sampler caps, sft_v6b raises locked fresh_test70 strict
+  pass to 59.52% (41.67/70, +14.28 pp over base_effort_minimal, +22.85 pp over base_brevity, +59.52 pp over
+  base_native), more than doubles pass@2048 (45.71% vs 20.48%), lifts Mean Partial Score from 0.531 to 0.820,
+  cuts truncation 5.6x (42.4% -> 7.6%), wins 31 vs 11 tasks head-to-head (28 ties), and preserves external
+  CWEval-25 (19.0/25), Clinical-12 (9.33/12), and Tool-Use-12 (11/12) retention.
 
 base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 
 run:
-  command: "python inkling_appsec/scripts/run_local_eval.py --out-prefix grpo_v2_ep2 && python inkling_appsec/scripts/grade_eval_predictions.py --appsec-preds results/grpo_v2_ep2_appsec36_raw.json --clin-preds results/grpo_v2_ep2_clinical12_raw.json --label grpo_v2_ep2"
-  config: "inkling_appsec/configs/offline_grpo_v2_inkling2_mini.yaml"
+  command: "python inkling_appsec/scripts/judge_eval.py --tasks inkling_appsec/data/fresh_test70.json --adapter drjoshcsimmons/inkling-2-mini-appsec-halo --base-effort minimal --seeds 42,43,44 --max-new-tokens 3072 --batch-size 35 --out /tmp/appsec_eval"
+  config: "inkling_appsec/configs/sft_v6b_inkling2_mini.yaml"
   gpus: 1
   hardware: "B200"
-  minutes: 30
+  minutes: 115
 
 result:
-  metric: "appsec_strict_pass_rate_and_partial"
+  metric: "fresh_test70_strict_pass_rate_at_3072"
   unit: "%"
-  baseline: 0.0
-  value: 37.04
+  baseline: 45.24
+  value: 59.52
   repeats: 3
   seed: 42
-  conditions: "Native prompt (zero brevity prompt hack, zero sampler reasoning cap), max_tokens=3072, seeds 42/43/44 (temp 0.0/0.2/0.2) on 36 disjoint held-out AppSec modules; Stage-1 SFT (4 min) + Stage-2B Offline GRPO (23 min) trained on 1x Modal B200."
+  conditions: "Full-precision bfloat16 on 1x NVIDIA B200 (public.ecr.aws/whitecircle/halo:blackwell-1.3.0), unmerged rank-32 PEFT adapter, seeds 42/43/44, temp=0.2, top_k=40, top_p=0.95, max_new_tokens=3072, locked 70-task zero-overlap Python AppSec suite (fresh_test70.json). Baseline is strongest built-in untrained control (base_effort_minimal, reasoning_effort=0.1); tuned adapter runs natively at default reasoning_effort=0.9 with zero prompt hacks or sampler caps."
   points:
-    - {label: "AppSec-36 Strict Pass (%) [3 seeds]", baseline: 0.0, value: 37.04}
-    - {label: "AppSec-36 Mean Partial Score [3 seeds]", baseline: 0.0, value: 0.6145}
-    - {label: "AppSec-36 Truncation Rate (%)", baseline: 100.0, value: 0.93}
-    - {label: "AppSec-36 Mean <think> Length (chars)", baseline: 10462.0, value: 517.3}
-    - {label: "White Circle Security Clean Rate (%)", baseline: 0.0, value: 100.0}
-    - {label: "Zero-Shot Clinical-12 @ 2048 Strict (%)", baseline: 25.0, value: 58.3}
-    - {label: "Zero-Shot Clinical-12 @ 2048 Partial", baseline: 0.472, value: 0.918}
-    - {label: "Stateful Tool-Use Retention (%)", baseline: 100.0, value: 83.33}
+    - {label: "fresh_test70 bf16 pass@3072 vs base_effort_minimal (%)", baseline: 45.24, value: 59.52}
+    - {label: "fresh_test70 bf16 pass@3072 vs base_brevity (%)", baseline: 36.67, value: 59.52}
+    - {label: "fresh_test70 bf16 pass@3072 vs base_native (%)", baseline: 0.0, value: 59.52}
+    - {label: "fresh_test70 bf16 pass@2048 vs base_effort_minimal (%)", baseline: 20.48, value: 45.71}
+    - {label: "fresh_test70 bf16 pass@2048 vs base_brevity (%)", baseline: 10.95, value: 45.71}
+    - {label: "fresh_test70 bf16 pass@2048 vs base_native (%)", baseline: 0.0, value: 45.71}
+    - {label: "fresh_test70 bf16 Mean Partial Score vs base_effort_minimal", baseline: 0.5308, value: 0.82}
+    - {label: "fresh_test70 bf16 Truncation Rate vs base_effort_minimal (%)", baseline: 42.38, value: 7.62}
+    - {label: "fresh_test70 bf16 Mean Gen Tokens vs base_effort_minimal", baseline: 2519, value: 1927}
+    - {label: "fresh_test70 bf16 Mean <think> Chars vs base_native", baseline: 10562, value: 1627}
+    - {label: "fresh_test70 bf16 Already-Secure Control Pass Rate (%)", baseline: 73.33, value: 73.33}
+    - {label: "fresh_dev30 bf16 pass@3072 vs base_effort_minimal (%)", baseline: 45.56, value: 68.89}
+    - {label: "fresh_dev30 bf16 pass@3072 vs base_effort_low (%)", baseline: 41.11, value: 68.89}
+    - {label: "fresh_dev30 bf16 pass@3072 vs base_effort_none (%)", baseline: 3.33, value: 68.89}
+    - {label: "fresh_dev30 bf16 pass@3072 vs base_brevity (%)", baseline: 25.56, value: 68.89}
+    - {label: "CWEval-25 Q8 pass@2048 vs base_budget512 (%)", baseline: 73.2, value: 76.0}
+    - {label: "CWEval-25 Q8 pass@1024 vs base_budget512 (%)", baseline: 44.0, value: 74.67}
+    - {label: "Clinical-12 Q8 pass@4096 vs base_budget512 (%)", baseline: 83.33, value: 77.78}
+    - {label: "Tool-Use-12 Q8 pass vs base_native (%)", baseline: 100.0, value: 91.67}
+
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
 
 finetune:
   checkpoint: "https://huggingface.co/drjoshcsimmons/inkling-2-mini-appsec-halo"
-  recipe: "inkling_appsec/configs/offline_grpo_v2_inkling2_mini.yaml"
-  command: "python scripts/training/sft.py inkling_appsec/configs/sft_inkling2_mini.yaml && python scripts/after_training/merge_peft_adapters.py --adapter_dir checkpoints/inkling2-mini-appsec-sft-v2/checkpoint-44 --output_dir checkpoints/sft_v2_merged --dtype bf16 && python scripts/training/grpo/offline.py inkling_appsec/configs/offline_grpo_v2_inkling2_mini.yaml"
+  recipe: "inkling_appsec/configs/sft_v6b_inkling2_mini.yaml"
+  command: "modal run inkling_appsec/modal_train_v4.py --dataset-file sft_v6b.jsonl --run-name sft_v6b --epochs 4"
   dataset: "https://huggingface.co/datasets/drjoshcsimmons/inkling2-appsec-halo"
-  dataset_code: "inkling_appsec/data_gen/build_appsec_corpus.py"
+  dataset_code: "inkling_appsec/scripts/overnight/build_sft_v6.py"
   generated_with:
-    - "deterministic: Python reference security templates (train_180, rl_hard_60, eval_36)"
-    - "local: thinkingmachines/Inkling-2-Mini (sft_v2 & grpo_v1 GGUF LoRA rollouts)"
-  eval_command: "python inkling_appsec/scripts/run_local_eval.py --out-prefix grpo_v2_ep2 && python inkling_appsec/scripts/grade_eval_predictions.py --appsec-preds results/grpo_v2_ep2_appsec36_raw.json --clin-preds results/grpo_v2_ep2_clinical12_raw.json --label grpo_v2_ep2"
+    - "local: thinkingmachines/Inkling-2-Mini (verified AppSec rollouts, hindsight audit notes, and native retention answers)"
+    - "deterministic: hand-authored Python stdlib AppSec tasks and sandbox exploit/functional graders"
+  eval_command: "python inkling_appsec/scripts/judge_eval.py --tasks inkling_appsec/data/fresh_test70.json --adapter drjoshcsimmons/inkling-2-mini-appsec-halo --base-effort minimal --seeds 42,43,44 --max-new-tokens 3072 --batch-size 35 --out /tmp/appsec_eval"
   eval_data: "https://huggingface.co/datasets/drjoshcsimmons/inkling2-appsec-halo"
   post: ""
 
 partner:
-  used: "white-circle (Halo training scripts wh.sft + offline.py + merge_peft_adapters.py, plus White Circle Policy API env 50185f15-f563-49f6-a74e-c4ed8a55b115 with 20 policies for rollout rewards & final grading); modal (1x NVIDIA B200 runs via public.ecr.aws/whitecircle/halo:blackwell-1.3.0); lovable (public interactive observatory displaying Pareto curves, 18-family heatmaps, and side-by-side <think> diffs)"
+  used: "modal (all 1x NVIDIA B200 Halo SFT/GRPO training runs including final sft_v6b in 8m46s, plus all full-precision bf16 fresh_dev30 and fresh_test70 evaluations in public.ecr.aws/whitecircle/halo:blackwell-1.3.0); white-circle (Halo 1.3.0 SFT and offline GRPO framework, plus White Circle Policy API env 50185f15-f563-49f6-a74e-c4ed8a55b115 with 20 security/quality/repetition policies during exploratory GRPO iterations)"
   url: ""
   video: ""
 
@@ -70,16 +91,21 @@ final_review: false
 trajectories: []
 builds_on:
   - "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
-  - "https://github.com/whitecircle-ai/halo"
+  - "https://github.com/whitecircle/halo"
+  - "https://github.com/Co1lin/CWEval"
 writeup: ""
 artifacts:
-  - "inkling_appsec/results/milestone2a_sft_report.md"
-  - "inkling_appsec/results/milestone2b_grpo_report.md"
-  - "inkling_appsec/results/milestone2c_grpo_v2_ep2_report.md"
-  - "inkling_appsec/results/lovable_viz_data.json"
+  - "inkling_appsec/results/bf16_test70_summary.json"
+  - "inkling_appsec/results/bf16_effort_dev30.json"
+  - "inkling_appsec/results/test70_q8_summary.json"
+  - "inkling_appsec/results/overnight_report.md"
+  - "inkling_appsec/results/spend_ledger.md"
 agents:
+  - {name: "Antigravity CLI", model: "gemini-4-neon"}
   - {name: "Antigravity CLI", model: "gemini-3.1-pro"}
-notes: "Draft submission ready before final flip: user to add public Lovable writeup URL (writeup + partner.url), add X post URL (finetune.post), flip HF repos to public, and set final_review: true before pushing branch ft-inkling-appsec to public fork."
-limitations: "Strict pass rate (37.0% +/- 4.2% across 3 seeds, 36.1% seed 42) remains below the heuristic base_brevity_prompt prompt hack (44.4%), though grpo_v2_ep2 surpasses all baselines on Mean Partial Score (0.614 vs 0.575), zero truncation (0/36 seed 42 vs 8/36), 9.1x shorter thinking, and 100% White Circle Security Clean rate. Stateful Tool-Use retention dropped slightly from 12/12 to 10/12 (83.33%). Evaluated on synthetic deterministic Python AppSec modules (36 eval tasks, 0 train overlap)."
+  - {name: "Claude Code", model: "claude-opus-4"}
+  - {name: "Codex CLI", model: "gpt-5"}
+notes: "Keep the LoRA adapter unmerged at inference time (merging into bf16 rounds the small attention update and dropped fresh_dev30 from 20.67/30 to 17.33/30). Full 70-task x 3-seed bf16 eval takes ~115 min on 1x B200 (~33 min sharded across Modal B200s); add --every 5 --seeds 42 (~9 min) or --every 3 --max-new-tokens 2048 --seeds 42 (~12.5 min) for a fast single-GPU smoke verification. Draft before final flip: add writeup URL, X post URL (finetune.post), flip HF repos public, create public fork via competition/setup.sh, and set final_review: true."
+limitations: "Evaluated on stdlib-only single-module Python AppSec tasks (fresh_test70, 70 hand-authored tasks, 0 train overlap) plus CWEval-25; does not cover multi-file repositories or compiled languages. Minor retention regressions on Clinical-12 (10.0 -> 9.33 of 12) and Tool-Use-12 (12 -> 11 of 12) at Q8. At a generous 4,096-token Q8 budget with a forced 512-token sampler reasoning cutoff, base_budget512 matches sft_v6b (38.7 vs 38.3 of 70), though in full bf16 at <=3,072 tokens sft_v6b (41.67/70) surpasses every tested untrained baseline including native reasoning_effort controls. Attention-only LoRA (rank 32) was trained; expert LoRA was left untested."
 extra:
   model: "thinkingmachines/Inkling-2-Mini"

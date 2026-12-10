@@ -1,0 +1,186 @@
+[
+ {
+  "suite": "fresh_test70",
+  "cond": "base_brevity",
+  "n_tasks": 70,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 3160,
+  "truncated_at_run_cap": 24.0,
+  "pass@1024": [
+   0,
+   0.0
+  ],
+  "pass@2048": [
+   6.33,
+   2.36
+  ],
+  "pass@3072": [
+   26.33,
+   5.31
+  ],
+  "pass@4096": [
+   34.67,
+   4.11
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ },
+ {
+  "suite": "fresh_test70",
+  "cond": "base_budget512",
+  "n_tasks": 70,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 2622,
+  "truncated_at_run_cap": 6.0,
+  "pass@1024": [
+   0,
+   0.0
+  ],
+  "pass@2048": [
+   10,
+   0.82
+  ],
+  "pass@3072": [
+   34.33,
+   2.05
+  ],
+  "pass@4096": [
+   38.67,
+   2.05
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ },
+ {
+  "suite": "fresh_test70",
+  "cond": "base_native",
+  "n_tasks": 70,
+  "seeds": [
+   42
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 4096,
+  "truncated_at_run_cap": 70.0,
+  "pass@1024": [
+   0,
+   0.0
+  ],
+  "pass@2048": [
+   0,
+   0.0
+  ],
+  "pass@3072": [
+   0,
+   0.0
+  ],
+  "pass@4096": [
+   0,
+   0.0
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ },
+ {
+  "suite": "fresh_test70",
+  "cond": "grpo_v3_ep2",
+  "n_tasks": 70,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 1205,
+  "truncated_at_run_cap": 0.0,
+  "pass@1024": [
+   12.33,
+   2.05
+  ],
+  "pass@2048": [
+   35,
+   1.63
+  ],
+  "pass@3072": [
+   35,
+   1.63
+  ],
+  "pass@4096": [
+   35,
+   1.63
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ },
+ {
+  "suite": "fresh_test70",
+  "cond": "sft_v3",
+  "n_tasks": 70,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 1216,
+  "truncated_at_run_cap": 0.3333333333333333,
+  "pass@1024": [
+   11.33,
+   0.47
+  ],
+  "pass@2048": [
+   36,
+   1.63
+  ],
+  "pass@3072": [
+   36,
+   1.63
+  ],
+  "pass@4096": [
+   36,
+   1.63
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ },
+ {
+  "suite": "fresh_test70",
+  "cond": "sft_v6b",
+  "n_tasks": 70,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "run_cap": 4096,
+  "mean_tokens": 2000,
+  "truncated_at_run_cap": 3.6666666666666665,
+  "pass@1024": [
+   0.33,
+   0.47
+  ],
+  "pass@2048": [
+   29,
+   2.45
+  ],
+  "pass@3072": [
+   37.67,
+   0.94
+  ],
+  "pass@4096": [
+   38.33,
+   0.94
+  ],
+  "pass@8192": null,
+  "pass@16384": null
+ }
+]

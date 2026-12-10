@@ -1,0 +1,138 @@
+{
+  "base_brevity": {
+    "n_rows": 90,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_gen_tokens": 2867,
+    "length_stops": 64,
+    "pass@1024": {
+      "per_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0.0
+    },
+    "pass@2048": {
+      "per_seed": [
+        2,
+        0,
+        1
+      ],
+      "mean": 1.0
+    },
+    "pass@3072": {
+      "per_seed": [
+        8,
+        7,
+        8
+      ],
+      "mean": 7.67
+    }
+  },
+  "base_effort_low": {
+    "n_rows": 90,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_gen_tokens": 2677,
+    "length_stops": 46,
+    "pass@1024": {
+      "per_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0.0
+    },
+    "pass@2048": {
+      "per_seed": [
+        5,
+        6,
+        5
+      ],
+      "mean": 5.33
+    },
+    "pass@3072": {
+      "per_seed": [
+        10,
+        12,
+        15
+      ],
+      "mean": 12.33
+    }
+  },
+  "base_effort_minimal": {
+    "n_rows": 90,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_gen_tokens": 2616,
+    "length_stops": 42,
+    "pass@1024": {
+      "per_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0.0
+    },
+    "pass@2048": {
+      "per_seed": [
+        8,
+        6,
+        4
+      ],
+      "mean": 6.0
+    },
+    "pass@3072": {
+      "per_seed": [
+        13,
+        13,
+        15
+      ],
+      "mean": 13.67
+    }
+  },
+  "base_effort_none": {
+    "n_rows": 90,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "mean_gen_tokens": 3059,
+    "length_stops": 87,
+    "pass@1024": {
+      "per_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0.0
+    },
+    "pass@2048": {
+      "per_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean": 0.0
+    },
+    "pass@3072": {
+      "per_seed": [
+        2,
+        1,
+        0
+      ],
+      "mean": 1.0
+    }
+  }
+}

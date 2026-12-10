@@ -1,0 +1,10 @@
+Post-trained Inkling-2-Mini with White Circle Halo on 1x Modal B200 (8m46s, 283 zero-overlap hindsight-distilled rows) to cure reasoning-loop paralysis on multi-flaw Python AppSec repair.
+
+Locked 70-task unseen test set (full bf16, 3 seeds, <=3,072 tok):
+- Base native (effort 0.9): 0.0% (100% truncated)
+- Base + brevity prompt: 36.7%
+- Base + reasoning_effort="minimal" (strongest built-in knob): 45.2%
+- sft_v6b (native, default effort 0.9): 59.5% (+14.3 pp; 45.7% vs 20.5% at <=2,048 tok; truncation 42.4% -> 7.6%)
+
+Built for the @whitecircle_ai Halo Competition (#ft-inkling). Writeup, code, dataset, and adapter:
+[REPLACE WITH PUBLISHED WRITEUP URL]

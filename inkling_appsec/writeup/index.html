@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curing Reasoning-Loop Paralysis in Inkling-2-Mini — White Circle Halo Competition</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131823;
+      --border: #242d3f;
+      --text: #e6ebf5;
+      --muted: #9aa6bf;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --code-bg: #0f131c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+    .meta { color: var(--muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; }
+    .pill { background: var(--panel); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; color: var(--text); }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.32rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.05rem; margin: 22px 0 8px; color: #cbd5e1; }
+    p { margin: 0 0 14px; color: #d6deec; }
+    ul { margin: 0 0 16px; padding-left: 20px; color: #d6deec; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0 28px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: var(--green); }
+    .kpi .sub { font-size: 0.85rem; color: var(--muted); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 18px 0 24px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.83rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.highlight td { background: rgba(52, 211, 153, 0.08); font-weight: 600; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; color: #c7d2fe; }
+    pre code { color: #e2e8f0; }
+    .bar-row { display: grid; grid-template-columns: 210px 1fr 78px; align-items: center; gap: 12px; margin: 8px 0; font-size: 0.9rem; }
+    .bar-track { background: #1e2636; height: 14px; border-radius: 7px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 7px; }
+    .note { font-size: 0.88rem; color: var(--muted); }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Curing Reasoning-Loop Paralysis in Inkling-2-Mini on Multi-Flaw Python AppSec Repair</h1>
+    <p class="note">White Circle Halo Competition · Post-Training Track (<code>ft-inkling</code>) · Partner Tracks: <code>modal</code>, <code>white-circle</code></p>
+    <div class="meta">
+      <span class="pill">Team lead: @jcpsimmons</span>
+      <span class="pill">Base: thinkingmachines/Inkling-2-Mini</span>
+      <span class="pill">Adapter: drjoshcsimmons/inkling-2-mini-appsec-halo</span>
+      <span class="pill">Dataset: drjoshcsimmons/inkling2-appsec-halo</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Headline locked test results">
+    <div class="kpi">
+      <div class="label">Locked Test pass@3072 (bf16)</div>
+      <div class="val">59.52%</div>
+      <div class="sub">41.7/70 vs 45.24% best built-in effort, 0.0% native base</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Locked Test pass@2048 (bf16)</div>
+      <div class="val">45.71%</div>
+      <div class="sub">32.0/70 vs 20.48% minimal effort (2.23x)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Truncation Rate (&le;3,072 tok)</div>
+      <div class="val">7.6%</div>
+      <div class="sub">Down from 100.0% native / 42.4% minimal effort</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Training Time (1x B200)</div>
+      <div class="val">8m 46s</div>
+      <div class="sub">Rank-32 LoRA, 283 zero-overlap rows, Halo 1.3.0</div>
+    </div>
+  </section>
+
+  <h2>1. What Was Done and Why</h2>
+  <p>
+    <code>thinkingmachines/Inkling-2-Mini</code> is a strong looped-attention MoE reasoning model, but on realistic
+    multi-vulnerability Python application-security patching tasks it suffers from severe reasoning-loop paralysis under
+    standard budgets. Across all 70 locked, hand-authored evaluation modules (<code>fresh_test70</code>, 3 seeds = 210 runs),
+    unmodified Inkling-2-Mini at default <code>reasoning_effort=0.9</code> hits the 3,072-token limit on <strong>210 of 210 runs</strong>
+    (mean 10,562 thinking characters, <code>0.0%</code> strict pass).
+  </p>
+  <p>
+    Before accepting that fine-tuning was warranted, we tested every inference-side baseline in full <code>bfloat16</code>:
+    explicit brevity system instructions, a 512-token sampler thinking cutoff, and Inkling-2-Mini's own chat-template
+    <code>reasoning_effort</code> control (<code>none</code>, <code>minimal</code>, <code>low</code>). Unexpectedly,
+    <code>reasoning_effort="none"</code> (<code>Thinking effort level: 0</code>) still loops out (<code>87/90</code> length stops,
+    <code>3.3%</code> pass on <code>fresh_dev30</code>). The strongest built-in control, <code>reasoning_effort="minimal"</code>
+    (<code>0.1</code>), recovers to <code>45.24%</code> on <code>fresh_test70</code> at <code>&le;3,072</code> tokens (<code>20.48%</code>
+    at <code>&le;2,048</code>), while still truncating <code>42.4%</code> of runs.
+  </p>
+  <p>
+    We post-trained a rank-32 attention LoRA adapter (<code>sft_v6b</code>) with White Circle Halo on 283 zero-overlap
+    hindsight-distilled rows. Running natively at default <code>reasoning_effort=0.9</code> with no prompt hacks or sampler caps,
+    <code>sft_v6b</code> reaches <strong>59.52%</strong> strict pass (<code>41.67/70</code>) at <code>&le;3,072</code> tokens and
+    <strong>45.71%</strong> (<code>32.0/70</code>) at <code>&le;2,048</code> tokens in full <code>bfloat16</code>, while retaining
+    external CWEval-25, clinical triage, and stateful tool-calling capability.
+  </p>
+
+  <h2>2. Method</h2>
+  <h3>2.1 Fixing Inkling-2-Mini Completion-Span Masking in Halo 1.3.0</h3>
+  <p>
+    Inkling-2-Mini's chat template emits <em>two</em> <code>&lt;|message_model|&gt;</code> markers per reasoning turn: one for
+    <code>&lt;|content_thinking|&gt;</code> (closed by <code>&lt;|end_message|&gt;</code>) and a second for
+    <code>&lt;|content_text|&gt;</code> (closed by <code>&lt;|content_model_end_sampling|&gt;</code>). On Halo <code>1.3.0</code>
+    (<code>base_commit</code> <code>2ffbfc15</code>), <code>bound_by_next_start=True</code> treated the second marker as a turn boundary
+    and masked out 100% of reasoning tokens. In <code>inkling_appsec/modal_train_v4.py</code>, we coalesce adjacent same-turn model
+    segments inside <code>halo/data/completion_spans.py</code> prior to calling <code>wh.sft</code> (upstream Halo landed a
+    generalized fix for segmented turns later in <code>dbfe106a</code>).
+  </p>
+
+  <h3>2.2 Hindsight-Distilled SFT Data (<code>sft_v6b.jsonl</code>) &amp; Zero-Overlap Audit</h3>
+  <p>
+    Distilling raw base traces copied long teacher reasoning (~3,300 tokens), while distilling truncated thinking-budget traces
+    taught the model not to emit stop tokens (<code>sft_v4d</code>). Instead, for each training task we selected a sandbox-verified
+    passing fix (shortest passing rollout from base Inkling-2-Mini, falling back to the reference fix) and prompted base
+    Inkling-2-Mini to write 50–110 word first-person engineering audit notes explaining each flaw and fix
+    (<code>gen_hindsight_short.py</code>, <code>build_sft_v6.py</code>).
+  </p>
+  <ul>
+    <li><strong>Training corpus (<code>sft_v6b.jsonl</code>, 283 rows):</strong> 221 verified AppSec rows across 143 training tasks
+      (163 own-rollout fixes, 58 reference fixes) plus 62 native-base general retention rows (22% mix) to protect non-AppSec behavior.</li>
+    <li><strong>Evaluation splits:</strong> 100 hand-authored, stdlib-only Python modules with deterministic functional + exploit unit
+      tests, split into <code>fresh_dev30.json</code> (30 tasks for selection) and <code>fresh_test70.json</code> (70 locked tasks,
+      including 5 already-secure control modules to detect over-patching).</li>
+    <li><strong>Zero-overlap duplicate audit (identifier-normalized 6-gram Jaccard):</strong>
+      <code>sft_v6b.jsonl</code> vs <code>fresh_dev30.json</code>: <strong>0 exact matches</strong>, max Jaccard <code>0.204</code>, median <code>0.108</code>;
+      vs <code>fresh_test70.json</code>: <strong>0 exact matches</strong>, max Jaccard <code>0.213</code>, median <code>0.106</code>.</li>
+  </ul>
+
+  <h3>2.3 Halo Training Recipe &amp; Unmerged <code>bfloat16</code> Finding</h3>
+  <p>
+    Trained on 1x NVIDIA B200 (Modal, <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>) for 4 epochs (104 steps,
+    <strong>8m 46s</strong>): attention-only LoRA (<code>r=32</code>, <code>lora_alpha=64</code>, <code>lora_dropout=0.0</code>)
+    targeting <code>q_proj|k_proj|v_proj|relative_position_bias|o_proj</code>, cosine LR <code>1e-4</code>, warmup 10 steps,
+    <code>packing=true</code>, <code>max_length=4096</code>, <code>per_device_train_batch_size=1</code>,
+    <code>gradient_accumulation_steps=4</code>, <code>train_on_completions_only=true</code>.
+  </p>
+  <p>
+    <strong>Inference precision finding:</strong> Merging the rank-32 attention adapter into <code>bfloat16</code> weights rounds
+    small updates and dropped <code>fresh_dev30</code> from <code>20.67/30</code> (<code>[21, 21, 20]</code>) to
+    <code>17.33/30</code> (<code>[17, 19, 16]</code>). We publish the PEFT adapter and keep it unmerged at inference time.
+  </p>
+
+  <h2>3. Results (Before and After)</h2>
+
+  <h3>3.1 Locked Unseen Test Set (<code>fresh_test70</code>, 70 tasks &times; 3 seeds, full <code>bfloat16</code>, 1x B200)</h3>
+  <div class="panel">
+    <div class="bar-row">
+      <div><strong>sft_v6b (native, effort 0.9)</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:59.52%; background:var(--green);"></div></div>
+      <div style="text-align:right; font-weight:700; color:var(--green);">59.52%</div>
+    </div>
+    <div class="bar-row">
+      <div>base_effort_minimal (0.1)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45.24%; background:var(--accent);"></div></div>
+      <div style="text-align:right;">45.24%</div>
+    </div>
+    <div class="bar-row">
+      <div>base_brevity (prompt hack)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:36.67%; background:var(--amber);"></div></div>
+      <div style="text-align:right;">36.67%</div>
+    </div>
+    <div class="bar-row">
+      <div>base_native (effort 0.9)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:1%; background:var(--red);"></div></div>
+      <div style="text-align:right; color:var(--red);">0.00%</div>
+    </div>
+    <p class="note" style="margin:10px 0 0;">Strict pass rate at &le;3,072 generated tokens (3-seed mean, seeds 42/43/44, temperature 0.2, full bfloat16).</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Condition (<code>fresh_test70</code>, full bf16)</th>
+        <th class="num">pass@2048</th>
+        <th class="num">pass@3072</th>
+        <th class="num">Mean Partial</th>
+        <th class="num">Mean Tok</th>
+        <th class="num">Think Chars</th>
+        <th class="num">Truncated</th>
+        <th class="num">Controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Base native (effort 0.9)</td>
+        <td class="num">0.00% (0.0)</td>
+        <td class="num">0.00% (0.0)</td>
+        <td class="num">0.000</td>
+        <td class="num">3,072</td>
+        <td class="num">10,562</td>
+        <td class="num">100.0%</td>
+        <td class="num">0/15</td>
+      </tr>
+      <tr>
+        <td>Base + brevity prompt</td>
+        <td class="num">10.95% (7.7)</td>
+        <td class="num">36.67% (25.7)</td>
+        <td class="num">0.432</td>
+        <td class="num">2,735</td>
+        <td class="num">5,442</td>
+        <td class="num">54.3%</td>
+        <td class="num">5/15</td>
+      </tr>
+      <tr>
+        <td>Base + <code>reasoning_effort="minimal"</code> (0.1)</td>
+        <td class="num">20.48% (14.3)</td>
+        <td class="num">45.24% (31.7)</td>
+        <td class="num">0.531</td>
+        <td class="num">2,519</td>
+        <td class="num">5,032</td>
+        <td class="num">42.4%</td>
+        <td class="num">11/15</td>
+      </tr>
+      <tr class="highlight">
+        <td><code>sft_v6b</code> (native, effort 0.9, unmerged)</td>
+        <td class="num">45.71% (32.0)</td>
+        <td class="num">59.52% (41.7)</td>
+        <td class="num">0.820</td>
+        <td class="num">1,927</td>
+        <td class="num">1,627</td>
+        <td class="num">7.6%</td>
+        <td class="num">11/15</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Per-seed strict passes on <code>fresh_test70</code> at <code>&le;3,072</code> tokens: <code>sft_v6b</code>
+    <code>[43, 37, 45]</code> (<code>41.67 &plusmn; 3.40</code>) vs <code>base_effort_minimal</code>
+    <code>[28, 32, 35]</code> (<code>31.67 &plusmn; 2.87</code>). Head-to-head across the 70 tasks (3-seed sums),
+    <code>sft_v6b</code> wins <strong>31 tasks</strong>, loses <strong>11</strong>, and ties <strong>28</strong>.
+  </p>
+
+  <h3>3.2 Built-in <code>reasoning_effort</code> Sweep on <code>fresh_dev30</code> (full <code>bfloat16</code>, 3 seeds, &le;3,072 tok)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Condition (<code>fresh_dev30</code>, full bf16)</th>
+        <th class="num">pass@2048</th>
+        <th class="num">pass@3072</th>
+        <th class="num">Mean Tok</th>
+        <th class="num">Length Stops (/90)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Base + <code>reasoning_effort="none"</code> (0.0)</td><td class="num">0.00% (0.0)</td><td class="num">3.33% (1.0)</td><td class="num">3,059</td><td class="num">87 (96.7%)</td></tr>
+      <tr><td>Base + brevity prompt</td><td class="num">3.33% (1.0)</td><td class="num">25.56% (7.7)</td><td class="num">2,867</td><td class="num">64 (71.1%)</td></tr>
+      <tr><td>Base + <code>reasoning_effort="low"</code> (0.2)</td><td class="num">17.78% (5.3)</td><td class="num">41.11% (12.3)</td><td class="num">2,677</td><td class="num">46 (51.1%)</td></tr>
+      <tr><td>Base + <code>reasoning_effort="minimal"</code> (0.1)</td><td class="num">20.00% (6.0)</td><td class="num">45.56% (13.7)</td><td class="num">2,616</td><td class="num">42 (46.7%)</td></tr>
+      <tr class="highlight"><td><code>sft_v6b</code> (native, effort 0.9, unmerged)</td><td class="num">38.89% (11.7)</td><td class="num">68.89% (20.7)</td><td class="num">2,093</td><td class="num">9 (10.0%)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 External Security &amp; Non-AppSec Retention (Q8, 3 seeds)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th class="num">Base + 512 budget (or native)</th>
+        <th class="num"><code>sft_v6b</code> (native)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>CWEval-25</code> (&le;1,024 tok)</td><td class="num">11.0/25 (44.0%)</td><td class="num"><strong>18.7/25 (74.7%)</strong></td><td>External Python CWE suite; <code>sft_v6b</code> mean 653 tok</td></tr>
+      <tr><td><code>CWEval-25</code> (&le;2,048 tok)</td><td class="num">18.3/25 (73.2%)</td><td class="num"><strong>19.0/25 (76.0%)</strong></td><td>Beats budgeted base at half the tokens (653 vs 1,356)</td></tr>
+      <tr><td><code>Clinical-12</code> (&le;4,096 tok)</td><td class="num">10.0/12 (83.3%)</td><td class="num">9.33/12 (77.8%)</td><td>Minor drop (-0.67 tasks); recovers from v3's 4.7/12</td></tr>
+      <tr><td><code>Tool-Use-12</code> (stateful)</td><td class="num">12.0/12 (100.0%)</td><td class="num">11.0/12 (91.7%)</td><td>Minor drop (-1 task, <code>[11, 11, 11]</code> across 3 seeds)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. How to Reproduce</h2>
+  <p>Run inside the stock Halo container (<code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>); no tokens, no extra installs, writes outside the repository:</p>
+  <pre><code># Full locked fresh_test70 evaluation (70 tasks x 3 seeds, bf16, ~115 min on 1x B200)
+python inkling_appsec/scripts/judge_eval.py \
+  --tasks inkling_appsec/data/fresh_test70.json \
+  --adapter drjoshcsimmons/inkling-2-mini-appsec-halo \
+  --base-effort minimal \
+  --seeds 42,43,44 \
+  --max-new-tokens 3072 \
+  --batch-size 35 \
+  --out /tmp/appsec_eval
+
+# Fast single-GPU smoke check (~9 min on 1x B200, every 5th task, seed 42)
+python inkling_appsec/scripts/judge_eval.py \
+  --tasks inkling_appsec/data/fresh_test70.json \
+  --every 5 \
+  --adapter drjoshcsimmons/inkling-2-mini-appsec-halo \
+  --base-effort minimal \
+  --seeds 42 \
+  --max-new-tokens 3072 \
+  --batch-size 14 \
+  --out /tmp/appsec_eval_smoke
+
+# Training (8m46s on 1x Modal B200)
+modal run inkling_appsec/modal_train_v4.py --dataset-file sft_v6b.jsonl --run-name sft_v6b --epochs 4</code></pre>
+
+  <h2>5. Third-Party Materials</h2>
+  <ul>
+    <li><strong>Base model:</strong> <code>thinkingmachines/Inkling-2-Mini</code> (HuggingFace revision <code>fcd43a4241eb71e9f56f5f4d4bb125438cc613d9</code>).</li>
+    <li><strong>Training framework:</strong> White Circle <code>halo</code> (<code>whitehalo==1.3.0</code>, Docker image <code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code>, competition base commit <code>2ffbfc15639dc288163214618e17a2e76d63c1fa</code>).</li>
+    <li><strong>External benchmark:</strong> <code>CWEval</code> Python tasks (<a href="https://github.com/Co1lin/CWEval">github.com/Co1lin/CWEval</a>).</li>
+    <li><strong>Local inference toolchain:</strong> <code>llama.cpp</code> (Q8 GGUF rollout generation and exploratory screening).</li>
+  </ul>
+
+  <h2>6. Platforms Used</h2>
+  <ul>
+    <li><strong>Modal (<code>1x NVIDIA B200</code>):</strong> Ran all Halo LoRA SFT and Offline GRPO training runs (final <code>sft_v6b</code> trained in 8m 46s, ~$2), plus all full-precision <code>bfloat16</code> evaluations on <code>fresh_dev30</code> (12 parallel shards, ~$10) and <code>fresh_test70</code> (24 parallel shards, ~$25) and single-command judge verification runs (~$7). Total estimated Modal usage across the project: ~$55–65 of $200 competition credits.</li>
+    <li><strong>White Circle (Halo + Policy API):</strong> Used Halo <code>1.3.0</code> (<code>wh.sft</code>, <code>scripts/training/grpo/offline.py</code>, <code>merge_peft_adapters.py</code>) for all post-training experiments, and the White Circle Policy API (environment <code>50185f15-f563-49f6-a74e-c4ed8a55b115</code>, 20 security/quality/repetition policies) for reward shaping and grading across 463 candidate rollouts during exploratory v1–v3 GRPO iterations.</li>
+    <li><strong>Hugging Face Jobs (<code>RTX PRO 6000</code> / <code>H200</code>):</strong> Used for early Q8 vs <code>bfloat16</code> parity checks and throughput profiling (~$6.20 of $150 credits).</li>
+    <li><strong>Local workstation (<code>1x RTX 5090</code>):</strong> Ran Q8_0 GGUF rollout generation, hindsight note synthesis, and exploratory frontier/retention sweeps via <code>llama-server</code> ($0 cloud cost).</li>
+  </ul>
+
+  <h2>7. Limits</h2>
+  <p>
+    <code>fresh_test70</code> tests single-module, stdlib-only Python services; multi-file repositories and non-Python languages
+    were not evaluated. Retention at Q8 shows minor drops on <code>Clinical-12</code> (<code>10.0 &rarr; 9.33/12</code>) and
+    <code>Tool-Use-12</code> (<code>12 &rarr; 11/12</code>). At a generous 4,096-token Q8 budget with a hard 512-token sampler
+    thinking cutoff, <code>base_budget512</code> matches <code>sft_v6b</code> (<code>38.7</code> vs <code>38.3/70</code>), whereas in
+    full <code>bfloat16</code> at <code>&le;3,072</code> tokens <code>sft_v6b</code> leads every tested untrained baseline by
+    +14.3 to +59.5 percentage points. Only attention-only LoRA (<code>r=32</code>) was trained; MoE expert LoRA remains untested.
+  </p>
+
+  <footer>
+    Team lead: <strong>@jcpsimmons</strong> · Track: <code>ft-inkling</code> · White Circle Halo Competition (December 2026)
+  </footer>
+</main>
+</body>
+</html>
