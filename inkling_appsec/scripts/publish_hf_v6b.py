@@ -139,8 +139,8 @@ def main() -> None:
     print("Staged dataset repo:", DATA_REPO)
 
     if a.make_public:
-        api.update_repo_visibility(MODEL_REPO, private=False, repo_type="model")
-        api.update_repo_visibility(DATA_REPO, private=False, repo_type="dataset")
+        api.update_repo_settings(MODEL_REPO, private=False, repo_type="model")
+        api.update_repo_settings(DATA_REPO, private=False, repo_type="dataset")
         print("FLIPPED PUBLIC:", MODEL_REPO, DATA_REPO)
     else:
         mi = api.repo_info(MODEL_REPO, repo_type="model")

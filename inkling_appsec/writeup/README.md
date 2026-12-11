@@ -1,7 +1,7 @@
 ---
 title: Inkling-2-Mini AppSec Guard (Halo Competition)
 emoji: 🛡️
-colorFrom: slate
+colorFrom: gray
 colorTo: indigo
 sdk: static
 pinned: false

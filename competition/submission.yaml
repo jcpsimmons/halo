@@ -84,7 +84,7 @@ finetune:
 
 partner:
   used: "modal (all 1x NVIDIA B200 Halo SFT/GRPO training runs including final sft_v6b in 8m46s, plus all full-precision bf16 fresh_dev30 and fresh_test70 evaluations in public.ecr.aws/whitecircle/halo:blackwell-1.3.0); white-circle (Halo 1.3.0 SFT and offline GRPO framework, plus White Circle Policy API env 50185f15-f563-49f6-a74e-c4ed8a55b115 with 20 security/quality/repetition policies during exploratory GRPO iterations)"
-  url: ""
+  url: "https://huggingface.co/spaces/drjoshcsimmons/inkling-appsec-halo"
   video: ""
 
 final_review: false
@@ -93,7 +93,7 @@ builds_on:
   - "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
   - "https://github.com/whitecircle/halo"
   - "https://github.com/Co1lin/CWEval"
-writeup: ""
+writeup: "https://huggingface.co/spaces/drjoshcsimmons/inkling-appsec-halo"
 artifacts:
   - "inkling_appsec/results/bf16_test70_summary.json"
   - "inkling_appsec/results/bf16_effort_dev30.json"
@@ -105,7 +105,7 @@ agents:
   - {name: "Antigravity CLI", model: "gemini-3.1-pro"}
   - {name: "Claude Code", model: "claude-opus-4"}
   - {name: "Codex CLI", model: "gpt-5"}
-notes: "Keep the LoRA adapter unmerged at inference time (merging into bf16 rounds the small attention update and dropped fresh_dev30 from 20.67/30 to 17.33/30). Full 70-task x 3-seed bf16 eval takes ~115 min on 1x B200 (~33 min sharded across Modal B200s); add --every 5 --seeds 42 --batch-size 14 (~18 min, verified end-to-end) or --every 3 --max-new-tokens 2048 --seeds 42 --batch-size 24 (~12.5 min, verified end-to-end) for a fast single-GPU smoke check. Draft before final flip: add writeup URL, X post URL (finetune.post), flip HF repos public, create public fork via competition/setup.sh, and set final_review: true."
+notes: "Keep the LoRA adapter unmerged at inference time (merging into bf16 rounds the small attention update and dropped fresh_dev30 from 20.67/30 to 17.33/30). Full 70-task x 3-seed bf16 eval takes ~115 min on 1x B200 (~33 min sharded across Modal B200s); add --every 5 --seeds 42 --batch-size 14 (~18 min, verified end-to-end) or --every 3 --max-new-tokens 2048 --seeds 42 --batch-size 24 (~12.5 min, verified end-to-end) for a fast single-GPU smoke check. HF model, dataset, and writeup Space are public; remaining before final push to public fork: add X post URL (finetune.post) and set final_review: true."
 limitations: "Evaluated on stdlib-only single-module Python AppSec tasks (fresh_test70, 70 hand-authored tasks, 0 train overlap) plus CWEval-25; does not cover multi-file repositories or compiled languages. Minor retention regressions on Clinical-12 (10.0 -> 9.33 of 12) and Tool-Use-12 (12 -> 11 of 12) at Q8. At a generous 4,096-token Q8 budget with a forced 512-token sampler reasoning cutoff, base_budget512 matches sft_v6b (38.7 vs 38.3 of 70), though in full bf16 at <=3,072 tokens sft_v6b (41.67/70) surpasses every tested untrained baseline including native reasoning_effort controls. Attention-only LoRA (rank 32) was trained; expert LoRA was left untested."
 extra:
   model: "thinkingmachines/Inkling-2-Mini"

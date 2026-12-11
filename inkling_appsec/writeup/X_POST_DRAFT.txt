@@ -7,4 +7,4 @@ Locked 70-task unseen test set (full bf16, 3 seeds, <=3,072 tok):
 - sft_v6b (native, default effort 0.9): 59.5% (+14.3 pp; 45.7% vs 20.5% at <=2,048 tok; truncation 42.4% -> 7.6%)
 
 Built for the @whitecircle_ai Halo Competition (#ft-inkling). Writeup, code, dataset, and adapter:
-[REPLACE WITH PUBLISHED WRITEUP URL]
+https://huggingface.co/spaces/drjoshcsimmons/inkling-appsec-halo

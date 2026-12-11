@@ -19,7 +19,7 @@ def main() -> None:
     for fname in ("README.md", "index.html"):
         api.upload_file(path_or_fileobj=str(WRITEUP_DIR / fname), path_in_repo=fname, repo_id=SPACE_REPO, repo_type="space")
     if not a.private:
-        api.update_repo_visibility(SPACE_REPO, private=False, repo_type="space")
+        api.update_repo_settings(SPACE_REPO, private=False, repo_type="space")
     print(f"Published Space: https://huggingface.co/spaces/{SPACE_REPO} (private={a.private})")
 
 
