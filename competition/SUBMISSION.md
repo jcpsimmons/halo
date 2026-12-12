@@ -4,7 +4,7 @@
 
 - Track: `ft-inkling`
 - Model: `thinkingmachines/Inkling-2-Mini`
-- Best-use tracks: `modal`, `white-circle`
+- Best-use tracks: `modal`, `white-circle`, `lovable`
 - Team lead: `@jcpsimmons`
 - Branch of the public fork that holds the final code: `ft-inkling-appsec`
 
